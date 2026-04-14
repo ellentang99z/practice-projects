@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ARTISTE // Lash Gallery</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Importing external independent style sheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind color & font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'art-bg': '#FFFFFF',
+                        'art-ink': '#0F0F0F',
+                        'art-accent': '#666666',
+                        'art-red': '#FF0505'
+                    },
+                    fontFamily: {
+                        'display': ['"Outfit"', 'sans-serif'],
+                        'sans': ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen overflow-hidden">
+
+    <div id="app" class="w-full h-screen bg-transparent flex flex-col relative" v-cloak>
+        
+        <!-- 1. Top: Navigation bar -->
+        <header class="w-full relative bg-white flex-shrink-0 pt-2 pb-2 overflow-hidden border-b border-gray-100">
+            <!-- Large lettering on spray-painted background -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none mt-2">
+                <h1 class="aura-text">L'ARTISTE</h1>
+            </div>
+
+            <div class="relative z-10 flex justify-between items-start px-6 md:px-12 pt-4">
+                <h2 class="text-5xl md:text-7xl font-display leading-[0.8] tracking-tighter uppercase text-art-ink">Menu</h2>
+                <nav class="flex gap-8 text-xs md:text-sm font-black uppercase tracking-[0.2em] mt-3">
+                    <span class="hover:text-art-red transition-colors cursor-pointer">Lookbook</span>
+                    <span class="hover:text-art-red transition-colors cursor-pointer">Join+</span>
+                    <!-- Bind global cart total, flash notification on purchase -->
+                    <span :class="{'cart-pop': isAdding}" class="hover:text-art-red transition-all cursor-pointer inline-block">
+                        Cart ({{ cartTotal }})
+                    </span>
+                </nav>
+            </div>
+
+            <!-- Category Tags -->
+            <div class="relative z-10 flex justify-between px-6 md:px-12 pb-1 pt-6 md:pt-10 text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] opacity-40">
+                <span>Latest</span><span>Fashion</span><span>Beauty</span><span>Art & Photo</span><span>Film & TV</span>
+            </div>
+        </header>
+
+        <!-- 2. Central section: Main visual presentation -->
+        <main class="w-full flex flex-col md:flex-row items-end flex-shrink-0 mt-3 relative z-20 px-6 md:px-12">
+            <!-- Visual image -->
+            <div class="w-full md:w-[50%] h-32 md:h-44 lg:h-48 relative group overflow-hidden rounded-[2rem] shadow-xl border-2 border-white bg-gray-100">
+                <transition name="fade" mode="out-in">
+                    <img :src="currentImage" :key="currentImage" alt="Lash Style" class="absolute inset-0 w-full h-full object-cover object-[center_30%] filter contrast-[1.05] transition-transform duration-[1200ms] group-hover:scale-105" />
+                </transition>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-60"></div>
+            </div>
+
+            <!-- Giant headline on the right edge -->
+            <div class="w-full md:w-[50%] flex items-end justify-end bg-transparent pb-1 relative overflow-visible pr-0">
+                <h1 class="main-title">L'Artiste</h1>
+            </div>
+        </main>
+
+        <!-- 3. Bottom: Full-screen control console -->
+        <footer class="w-full flex-1 flex flex-col md:flex-row bg-white min-h-0 mt-4 border-t border-gray-100 overflow-hidden">
+            
+            <!-- Left control module -->
+            <div class="w-full md:w-[60%] p-6 md:p-10 flex flex-col justify-center bg-white z-10 relative">
+                <!-- 01 Shape -->
+                <div class="mb-4 md:mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <h3 class="control-label">01. Silhouette</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                        <label v-for="style in styles" :key="style.id" class="cursor-pointer group">
+                            <input type="radio" :value="style.id" v-model="lashStyle" class="peer sr-only" />
+                            <div class="style-card peer-checked:bg-art-ink peer-checked:text-white peer-checked:shadow-2xl peer-checked:-translate-y-1">
+                                <span class="font-display text-xl lg:text-2xl uppercase tracking-wider leading-none mb-1">{{ style.label }}</span>
+                                <span class="text-[9px] font-black uppercase tracking-[0.2em] opacity-40 peer-checked:opacity-100 peer-checked:text-art-red">{{ style.sub }}</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12">
+                    <!-- 02 Curled -->
+                    <div class="w-full md:w-1/2">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="control-label">02. Dimension</h3>
+                        </div>
+                        <select v-model="lashCurl" class="custom-select">
+                            <option value="B">B - Natural</option>
+                            <option value="J">J - Subtle</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 03 Length -->
+                    <div class="w-full md:w-1/2">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="control-label">03. Volume</h3>
+                        </div>
+                        <input type="range" min="8" max="16" step="2" v-model="lashLength" class="range-slider" />
+                        <div class="flex justify-between text-[9px] font-black uppercase text-art-accent tracking-widest mt-2">
+                            <span>8MM</span>
+                            <span class="text-art-red font-display text-2xl leading-none italic">{{ lashLength }}MM</span>
+                            <span>16MM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order details and settlement -->
+            <div class="w-full md:w-[40%] flex flex-col justify-between bg-[#FBFBFB] p-6 md:p-10 relative border-l border-gray-100">
+                <!-- Decorative symbols -->
+                <div class="absolute top-6 right-8 text-art-red font-display text-6xl md:text-7xl leading-none opacity-80 select-none pointer-events-none">*</div>
+
+                <div class="relative z-10">
+                    <p class="font-black text-[10px] text-art-red uppercase tracking-[0.2em] mb-2 underline underline-offset-4">DETAIL</p>
+                    <p class="text-sm md:text-base font-black uppercase text-art-ink tracking-tight leading-tight w-[90%]">{{ productName }}</p>
+                    <p class="text-[9px] md:text-[10px] font-bold uppercase text-art-accent mt-4 w-[90%] leading-relaxed tracking-wide">Meticulously curated extensions for a transcendent gaze.</p>
+                </div>
+                
+                <div class="text-left mt-6 md:mt-0 relative z-10 w-full">
+                    <!-- Price range -->
+                    <p class="price-text">
+                        <span class="currency-symbol">$</span>{{ price.toFixed(2) }}
+                    </p>
+                    
+                    <!-- Quantity adjuster and purchase button combination -->
+                    <div class="flex items-center justify-between border-y border-gray-200 py-3 mb-5">
+                        <span class="text-[10px] font-black uppercase text-art-ink tracking-[0.2em]">Quantity</span>
+                        <div class="flex items-center gap-4 bg-white px-2 py-1 rounded-full border border-gray-100 shadow-sm">
+                            <button @click="changeQty(-1)" class="qty-btn">-</button>
+                            <span class="font-display text-xl text-art-ink w-6 text-center">{{ quantity }}</span>
+                            <button @click="changeQty(1)" class="qty-btn">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Add to cart button -->
+                    <button @click="addToCart" class="purchase-btn flex items-center justify-center gap-2">
+                        <span>ADD TO CART</span>
+                    </button>
+                </div>
+            </div>
+
+        </footer>
+    </div>
+    
+    <!-- Importing external independent JS logic files -->
+    <script src="script.js"></script>
+</body>
+</html>

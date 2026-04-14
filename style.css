@@ -1,0 +1,111 @@
+/* 1. Basic textures and layouts */
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: #FFFFFF; 
+    color: #0F0F0F; 
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+[v-cloak] { display: none; }
+.font-display { font-family: 'Outfit', sans-serif; font-weight: 900; }
+
+/* 2. Decorative background title */
+.aura-text {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 18vw;
+    color: #FF0505;
+    filter: blur(28px);
+    opacity: 0.85;
+    text-shadow: 0 0 60px rgba(255, 5, 5, 0.6);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+}
+@media (min-width: 1024px) { .aura-text { font-size: 13rem; } }
+
+/* 3. Main page title */
+.main-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 12vw;
+    line-height: 0.7;
+    letter-spacing: -0.05em;
+    color: #0F0F0F;
+    text-transform: uppercase;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+    white-space: nowrap;
+}
+@media (min-width: 1024px) { .main-title { font-size: 7rem; } }
+
+/* 4. Price display logic */
+.price-text {
+    font-family: "Outfit", sans-serif;
+    font-weight: 900;
+    color: #0f0f0f;
+    letter-spacing: -0.05em;
+    display: flex;
+    align-items: baseline;
+    line-height: 0.8;
+    margin-bottom: 0.5rem;
+    font-size: 4.5rem;
+}
+.currency-symbol {
+    font-size: 0.4em;
+    margin-right: 0.1rem;
+    align-self: flex-start;
+    margin-top: 0.2em;
+}
+@media (min-width: 1024px) { .price-text { font-size: 6.5rem; } }
+
+/* 5. Control component styles */
+.control-label {
+    font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2em;
+    background: #f9fafb; padding: 0.5rem 1rem; border-radius: 9999px; border: 1px solid #f3f4f6;
+}
+.style-card {
+    padding: 1.25rem 0.75rem; border-radius: 1.5rem; background-color: #f9fafb;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; align-items: center;
+}
+
+/* Quantity button styles */
+.qty-btn {
+    font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.5rem; color: #0F0F0F;
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: all 0.3s;
+}
+.qty-btn:hover { background: #E5E7EB; color: #FF0505; }
+.qty-btn:active { transform: scale(0.9); }
+
+/* Native control reset */
+.range-slider { -webkit-appearance: none; background: transparent; width: 100%; margin-top: 0.5rem; }
+.range-slider::-webkit-slider-runnable-track { height: 6px; background: #f0f0f0; border-radius: 10px; }
+.range-slider::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #ff0505; margin-top: -7px; }
+
+.custom-select {
+    width: 100%; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb; background: transparent;
+    outline: none; appearance: none; font-size: 0.875rem; font-weight: 900; text-transform: uppercase;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230F0F0F' stroke-width='3'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-position: right 0.5rem center; background-repeat: no-repeat; background-size: 1em 1em;
+}
+
+/* Add to cart button */
+.purchase-btn {
+    width: 100%; padding: 1.25rem; border-radius: 9999px; background-color: #ff0505;
+    color: white; font-size: 14px; font-weight: 900; letter-spacing: 0.5em;
+    text-transform: uppercase; transition: all 0.5s; box-shadow: 0 15px 30px -5px rgba(255, 5, 5, 0.3);
+}
+.purchase-btn:hover { background-color: #0f0f0f; transform: translateY(-4px); }
+.purchase-btn:active { transform: translateY(0); box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.3); }
+
+/* Switching animation */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.8s ease, filter 0.8s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; filter: grayscale(100%) blur(5px); }
+
+/* Shopping cart notification flash animation */
+@keyframes cartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); color: #FF0505; }
+    100% { transform: scale(1); }
+}
+.cart-pop { animation: cartPop 0.4s ease-out; }
